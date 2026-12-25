@@ -1,0 +1,425 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-frost-bg: var(--frost-bg);
+  --color-frost-rail: var(--frost-rail);
+  --color-frost-surface: var(--frost-surface);
+  --color-frost-surface-hover: var(--frost-surface-hover);
+  --color-frost-surface-elevated: var(--frost-surface-elevated);
+  --color-frost-input: var(--frost-input);
+  --color-frost-blue: var(--frost-blue);
+  --color-frost-blue-hover: var(--frost-blue-hover);
+  --color-frost-ice: var(--frost-ice);
+  --color-frost-ice-light: var(--frost-ice-light);
+}
+
+@layer base {
+  :root {
+    --frost-bg: #0a0d13;
+    --frost-rail: #0f131b;
+    --frost-surface: #121722;
+    --frost-surface-hover: #19202e;
+    --frost-surface-elevated: #20293b;
+    --frost-input: #0b0e15;
+    --frost-border: rgba(255, 255, 255, 0.08);
+    --frost-border-strong: rgba(255, 255, 255, 0.16);
+    --frost-text: #f3f6fb;
+    --frost-text-muted: #98a4b8;
+    --frost-text-subtle: #667389;
+    --frost-blue: #2f8cff;
+    --frost-blue-hover: #1e7bf0;
+    --frost-ice: #38bdf8;
+    --frost-ice-light: #7dd3fc;
+    --frost-btn-from: #3b96ff;
+    --frost-btn-to: #2478ec;
+    --frost-btn-text: #ffffff;
+    --frost-blue-soft: rgba(56, 189, 248, 0.12);
+    --frost-radius: 12px;
+  }
+
+  :root[data-mode="light"] {
+    --frost-bg: #eef2f7;
+    --frost-rail: #ffffff;
+    --frost-surface: #ffffff;
+    --frost-surface-hover: #f5f8fc;
+    --frost-surface-elevated: #e2e8f0;
+    --frost-input: #f4f7fb;
+    --frost-border: rgba(15, 23, 42, 0.1);
+    --frost-border-strong: rgba(15, 23, 42, 0.18);
+    --frost-text: #0f172a;
+    --frost-text-muted: #475569;
+    --frost-text-subtle: #64748b;
+  }
+
+  :root[data-mode="light"] .text-white {
+    color: #0f172a;
+  }
+  :root[data-mode="light"] .frost-primary-btn,
+  :root[data-mode="light"] .frost-primary-btn *,
+  :root[data-mode="light"] .frost-keep-white,
+  :root[data-mode="light"] .frost-keep-white * {
+    color: #ffffff;
+  }
+  :root[data-mode="light"] .text-\[\#C5CEDD\],
+  :root[data-mode="light"] .text-\[\#D8E0EE\],
+  :root[data-mode="light"] .text-\[\#E5EBF5\],
+  :root[data-mode="light"] .text-\[\#B6C0D2\],
+  :root[data-mode="light"] .text-neutral-100,
+  :root[data-mode="light"] .text-neutral-200,
+  :root[data-mode="light"] .text-slate-200 {
+    color: #1e293b;
+  }
+  :root[data-mode="light"] .text-\[\#9AA4B4\],
+  :root[data-mode="light"] .text-\[\#8E99AD\],
+  :root[data-mode="light"] .text-\[\#6B7485\] {
+    color: #475569;
+  }
+  :root[data-mode="light"] .bg-white\/5,
+  :root[data-mode="light"] .bg-white\/8,
+  :root[data-mode="light"] .bg-white\/10,
+  :root[data-mode="light"] .bg-white\/12 {
+    background-color: rgba(15, 23, 42, 0.06);
+  }
+  :root[data-mode="light"] .bg-black\/30,
+  :root[data-mode="light"] .bg-black\/40 {
+    background-color: rgba(15, 23, 42, 0.06);
+  }
+  :root[data-mode="light"] .border-white\/5,
+  :root[data-mode="light"] .border-white\/6,
+  :root[data-mode="light"] .border-white\/8,
+  :root[data-mode="light"] .border-white\/10,
+  :root[data-mode="light"] .border-white\/12,
+  :root[data-mode="light"] .border-white\/15 {
+    border-color: rgba(15, 23, 42, 0.12);
+  }
+
+  :root[data-accent="frost"] {
+    --frost-blue: #2f8cff;
+    --frost-blue-hover: #1e7bf0;
+    --frost-ice: #38bdf8;
+    --frost-ice-light: #7dd3fc;
+    --frost-btn-from: #3b96ff;
+    --frost-btn-to: #2478ec;
+    --frost-btn-text: #ffffff;
+    --frost-blue-soft: rgba(56, 189, 248, 0.12);
+  }
+  :root[data-accent="aurora"] {
+    --frost-blue: #10b981;
+    --frost-blue-hover: #059669;
+    --frost-ice: #34d399;
+    --frost-ice-light: #6ee7b7;
+    --frost-btn-from: #10b981;
+    --frost-btn-to: #047857;
+    --frost-btn-text: #ffffff;
+    --frost-blue-soft: rgba(52, 211, 153, 0.12);
+  }
+  :root[data-accent="amethyst"] {
+    --frost-blue: #8b5cf6;
+    --frost-blue-hover: #7c3aed;
+    --frost-ice: #a78bfa;
+    --frost-ice-light: #c4b5fd;
+    --frost-btn-from: #8b5cf6;
+    --frost-btn-to: #6d28d9;
+    --frost-btn-text: #ffffff;
+    --frost-blue-soft: rgba(167, 139, 250, 0.12);
+  }
+  :root[data-accent="crimson"] {
+    --frost-blue: #ef4444;
+    --frost-blue-hover: #dc2626;
+    --frost-ice: #fb7185;
+    --frost-ice-light: #fda4af;
+    --frost-btn-from: #f43f5e;
+    --frost-btn-to: #be123c;
+    --frost-btn-text: #ffffff;
+    --frost-blue-soft: rgba(251, 113, 133, 0.12);
+  }
+  :root[data-accent="amber"] {
+    --frost-blue: #f59e0b;
+    --frost-blue-hover: #d97706;
+    --frost-ice: #fbbf24;
+    --frost-ice-light: #fde68a;
+    --frost-btn-from: #f59e0b;
+    --frost-btn-to: #b45309;
+    --frost-btn-text: #0f1115;
+    --frost-blue-soft: rgba(251, 191, 36, 0.12);
+  }
+  :root[data-accent="rose"] {
+    --frost-blue: #ec4899;
+    --frost-blue-hover: #db2777;
+    --frost-ice: #f472b6;
+    --frost-ice-light: #f9a8d4;
+    --frost-btn-from: #ec4899;
+    --frost-btn-to: #be185d;
+    --frost-btn-text: #ffffff;
+    --frost-blue-soft: rgba(244, 114, 182, 0.12);
+  }
+  :root[data-accent="mono"] {
+    --frost-blue: #64748b;
+    --frost-blue-hover: #475569;
+    --frost-ice: #cbd5e1;
+    --frost-ice-light: #e2e8f0;
+    --frost-btn-from: #475569;
+    --frost-btn-to: #334155;
+    --frost-btn-text: #ffffff;
+    --frost-blue-soft: rgba(148, 163, 184, 0.14);
+  }
+
+  :root[data-surface="obsidian"] {
+    --frost-bg: #0a0d13;
+    --frost-rail: #0f131b;
+    --frost-surface: #121722;
+    --frost-surface-hover: #19202e;
+    --frost-surface-elevated: #20293b;
+    --frost-input: #0b0e15;
+  }
+  :root[data-surface="midnight"] {
+    --frost-bg: #080c15;
+    --frost-rail: #0d1321;
+    --frost-surface: #111827;
+    --frost-surface-hover: #172034;
+    --frost-surface-elevated: #1e2942;
+    --frost-input: #080d17;
+  }
+  :root[data-surface="pitch"] {
+    --frost-bg: #050608;
+    --frost-rail: #090b0f;
+    --frost-surface: #0e1015;
+    --frost-surface-hover: #161922;
+    --frost-surface-elevated: #1f2430;
+    --frost-input: #06070a;
+  }
+  :root[data-surface="slate"] {
+    --frost-bg: #10141a;
+    --frost-rail: #151a22;
+    --frost-surface: #1a2029;
+    --frost-surface-hover: #212834;
+    --frost-surface-elevated: #283140;
+    --frost-input: #0f1319;
+  }
+  :root[data-surface="snow"] {
+    --frost-bg: #eef2f7;
+    --frost-rail: #ffffff;
+    --frost-surface: #ffffff;
+    --frost-surface-hover: #f5f8fc;
+    --frost-surface-elevated: #e2e8f0;
+    --frost-input: #f4f7fb;
+  }
+  :root[data-surface="ice-paper"] {
+    --frost-bg: #e7f0fb;
+    --frost-rail: #f3f8fe;
+    --frost-surface: #ffffff;
+    --frost-surface-hover: #eef5ff;
+    --frost-surface-elevated: #dbeafe;
+    --frost-input: #f0f6fe;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--frost-bg);
+    color: var(--frost-text);
+    font-family: "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: "Outfit", "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--frost-ice);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.4);
+  }
+}
+
+.frost-primary-btn {
+  background: linear-gradient(180deg, var(--frost-btn-from) 0%, var(--frost-btn-to) 100%);
+  color: var(--frost-btn-text);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease, opacity 140ms ease;
+}
+.frost-primary-btn:hover {
+  filter: brightness(1.08);
+}
+.frost-primary-btn:active {
+  transform: scale(0.97);
+}
+
+.frost-card-interactive {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, background-color 160ms ease;
+}
+.frost-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--frost-border-strong);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- 3D Game & Minecraft Skin Animations ---------- */
+.frost-3d-stage {
+  perspective: 1400px;
+}
+
+/* Note: keep transform-style flat so child <button> hit-testing works 100% reliably in Chrome/Electron */
+.frost-3d-board-tilt {
+  transform: perspective(1400px) rotateX(6deg);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 360ms ease;
+}
+
+.frost-3d-board-flat {
+  transform: none;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 360ms ease;
+}
+
+.frost-shogi-koma {
+  clip-path: polygon(50% 0%, 88% 17%, 98% 100%, 2% 100%, 12% 17%);
+}
+
+@keyframes mc-idle-breathe {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-2px) scaleY(1.015); }
+}
+
+@keyframes mc-jump-cheer {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  12% { transform: translateY(2px) scale(1.08, 0.92); }
+  38% { transform: translateY(-24px) scale(0.95, 1.07); }
+  62% { transform: translateY(-4px) scale(1.04, 0.96); }
+  78% { transform: translateY(-16px) scale(0.97, 1.04); }
+}
+
+@keyframes mc-lose-slump {
+  0%, 100% { transform: translateY(4px) rotate(-2deg); }
+  50% { transform: translateY(6px) rotate(2deg); }
+}
+
+@keyframes mc-arm-cheer-l {
+  0%, 100% { transform: rotate(-150deg); }
+  50% { transform: rotate(-172deg); }
+}
+
+@keyframes mc-arm-cheer-r {
+  0%, 100% { transform: rotate(150deg); }
+  50% { transform: rotate(172deg); }
+}
+
+@keyframes mc-arm-shuffle-l {
+  0%, 100% { transform: rotate(-42deg) translateY(0px); }
+  50% { transform: rotate(-72deg) translateY(-4px); }
+}
+
+@keyframes mc-arm-shuffle-r {
+  0%, 100% { transform: rotate(72deg) translateY(-4px); }
+  50% { transform: rotate(42deg) translateY(0px); }
+}
+
+@keyframes mc-arm-deal-r {
+  0% { transform: rotate(10deg); }
+  40% { transform: rotate(-95deg) translateX(4px); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes mc-head-bob {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes card-shuffle-left {
+  0%, 100% { transform: translateX(0px) rotate(0deg) translateZ(0px); }
+  30% { transform: translateX(-56px) rotate(-18deg) translateY(-10px) translateZ(20px); }
+  62% { transform: translateX(-22px) rotate(-8deg) translateY(-22px) translateZ(34px); }
+  85% { transform: translateX(0px) rotate(0deg) translateY(0px) translateZ(4px); }
+}
+
+@keyframes card-shuffle-right {
+  0%, 100% { transform: translateX(0px) rotate(0deg) translateZ(0px); }
+  30% { transform: translateX(56px) rotate(18deg) translateY(-10px) translateZ(20px); }
+  62% { transform: translateX(22px) rotate(8deg) translateY(-22px) translateZ(34px); }
+  85% { transform: translateX(0px) rotate(0deg) translateY(0px) translateZ(4px); }
+}
+
+@keyframes card-play-slam {
+  0% { transform: translateY(-42px) scale(1.22) rotate(-12deg); opacity: 0.45; }
+  65% { transform: translateY(3px) scale(0.96) rotate(2deg); opacity: 1; }
+  100% { transform: translateY(0px) scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes piece-hop-land {
+  0% { transform: translateY(-18px) scale(1.18); filter: drop-shadow(0 18px 14px rgba(0,0,0,0.55)); }
+  70% { transform: translateY(2px) scale(0.97); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+@keyframes confetti-float {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translateY(-58px) rotate(260deg) scale(0.4); opacity: 0; }
+}
+
+.anim-mc-idle { animation: mc-idle-breathe 2.4s ease-in-out infinite; }
+.anim-mc-win { animation: mc-jump-cheer 0.95s ease-in-out infinite; }
+.anim-mc-lose { animation: mc-lose-slump 1.6s ease-in-out infinite; }
+.anim-mc-arm-cheer-l { animation: mc-arm-cheer-l 0.42s ease-in-out infinite; transform-origin: top center; }
+.anim-mc-arm-cheer-r { animation: mc-arm-cheer-r 0.42s ease-in-out infinite; transform-origin: top center; }
+.anim-mc-arm-shuffle-l { animation: mc-arm-shuffle-l 0.22s ease-in-out infinite; transform-origin: top center; }
+.anim-mc-arm-shuffle-r { animation: mc-arm-shuffle-r 0.22s ease-in-out infinite; transform-origin: top center; }
+.anim-mc-arm-deal { animation: mc-arm-deal-r 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-origin: top center; }
+.anim-mc-head-bob { animation: mc-head-bob 0.8s ease-in-out infinite; }
+.anim-card-shuffle-l { animation: card-shuffle-left 0.65s ease-in-out infinite; }
+.anim-card-shuffle-r { animation: card-shuffle-right 0.65s ease-in-out infinite; }
+.anim-card-slam { animation: card-play-slam 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-piece-hop { animation: piece-hop-land 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-confetti { animation: confetti-float 1.1s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
